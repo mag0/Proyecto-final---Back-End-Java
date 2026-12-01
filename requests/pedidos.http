@@ -1,0 +1,155 @@
+
+### Consultar todos los pedidos
+GET http://localhost:8080/api/pedidos
+
+
+### Consultar un pedido por ID
+GET http://localhost:8080/api/pedidos/1
+
+
+### Consultar historial de un cliente
+GET http://localhost:8080/api/pedidos/cliente/Martin
+
+
+### Consultar carrito
+GET http://localhost:8080/api/carrito
+
+
+### Agregar producto al carrito
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 1
+    },
+    "cantidad": 2
+}
+
+
+### Consultar stock antes de crear el pedido
+GET http://localhost:8080/api/productos/1
+
+
+### Crear un pedido pendiente para el usuario 1
+POST http://localhost:8080/api/pedidos
+Content-Type: application/json
+
+{
+    "usuarioId": 1
+}
+
+
+### Consultar pedido creado
+GET http://localhost:8080/api/pedidos/1
+
+
+### Consultar carrito vacío
+GET http://localhost:8080/api/carrito
+
+
+### Confirmar pedido y descontar stock
+PUT http://localhost:8080/api/pedidos/1/estado
+Content-Type: application/json
+
+"CONFIRMADO"
+
+
+### Consultar stock después de confirmar
+GET http://localhost:8080/api/productos/1
+
+
+### Cambiar pedido a enviado
+PUT http://localhost:8080/api/pedidos/1/estado
+Content-Type: application/json
+
+"ENVIADO"
+
+
+### Cambiar pedido a entregado
+PUT http://localhost:8080/api/pedidos/1/estado
+Content-Type: application/json
+
+"ENTREGADO"
+
+
+### Agregar producto al carrito
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 2
+    },
+    "cantidad": 5
+}
+
+
+### Crear un segundo pedido pendiente
+POST http://localhost:8080/api/pedidos
+Content-Type: application/json
+
+{
+    "usuarioId": 1
+}
+
+
+### Cancelar pedido pendiente sin devolver stock
+PUT http://localhost:8080/api/pedidos/2/estado
+Content-Type: application/json
+
+"CANCELADO"
+
+
+### Agregar producto al carrito
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 1
+    },
+    "cantidad": 1
+}
+
+
+### Crear un tercer pedido pendiente
+POST http://localhost:8080/api/pedidos
+Content-Type: application/json
+
+{
+    "usuarioId": 1
+}
+
+
+### Confirmar tercer pedido y descontar stock
+PUT http://localhost:8080/api/pedidos/3/estado
+Content-Type: application/json
+
+"CONFIRMADO"
+
+
+### Consultar stock después de confirmar tercer pedido
+GET http://localhost:8080/api/productos/1
+
+
+### Cancelar pedido confirmado y devolver stock
+PUT http://localhost:8080/api/pedidos/3/estado
+Content-Type: application/json
+
+"CANCELADO"
+
+
+### Consultar stock después de cancelar tercer pedido
+GET http://localhost:8080/api/productos/1
+
+
+### Probar pedido inexistente
+GET http://localhost:8080/api/pedidos/999
+
+
+### Probar estado inválido
+PUT http://localhost:8080/api/pedidos/1/estado
+Content-Type: application/json
+
+"INVALIDO"

@@ -1,0 +1,56 @@
+
+### 1. Listar todos los productos
+GET http://localhost:8080/api/productos
+
+
+### 2 Crear un producto
+POST http://localhost:8080/api/productos
+Content-Type: application/json
+
+{
+    "nombre": "Teclado mecanico",
+    "descripcion": "Teclado RGB",
+    "precio": 85000,
+    "categoria": {
+        "id": 2
+    },
+    "imagenUrl": "https://ejemplo.com/teclado.jpg",
+    "stock": 15
+}
+
+
+### 3. Buscar producto por ID
+GET http://localhost:8080/api/productos/1
+
+### 4. Buscar producto por nombre
+GET http://localhost:8080/api/productos/buscar?nombre=teclado
+
+### 5. Actualizar producto
+PUT http://localhost:8080/api/productos/1
+Content-Type: application/json
+
+{
+    "nombre": "Teclado mecanico actualizado",
+    "descripcion": "Teclado RGB actualizado",
+    "precio": 95000,
+    "categoria": {
+        "id": 1
+    },
+    "imagenUrl": "https://ejemplo.com/teclado.jpg",
+    "stock": 10
+}
+
+
+### 6. Eliminar producto
+DELETE http://localhost:8080/api/productos/1
+
+
+### 7. Buscar producto eliminado
+GET http://localhost:8080/api/productos/1
+
+
+### 8. Listar todas las categorias
+GET http://localhost:8080/api/categorias
+
+### 9. Obtener productos con stock bajo
+GET http://localhost:8080/api/productos/stock-bajo?minimo=10

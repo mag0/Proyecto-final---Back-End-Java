@@ -1,0 +1,51 @@
+
+### Listar todas las categorias
+GET http://localhost:8080/api/categorias
+
+
+### Crear una categoria
+POST http://localhost:8080/api/categorias
+Content-Type: application/json
+
+{
+    "nombre": "Perifericos"
+}
+
+
+### Crear otra categoria
+POST http://localhost:8080/api/categorias
+Content-Type: application/json
+
+{
+    "nombre": "Monitores"
+}
+
+
+### Buscar categoria por ID
+GET http://localhost:8080/api/categorias/1
+
+
+### Actualizar categoria
+PUT http://localhost:8080/api/categorias/1
+Content-Type: application/json
+
+{
+    "nombre": "Perifericos y accesorios"
+}
+
+
+### Probar validacion
+POST http://localhost:8080/api/categorias
+Content-Type: application/json
+
+{
+    "nombre": ""
+}
+
+
+### Eliminar categoria
+DELETE http://localhost:8080/api/categorias/1
+
+
+### Buscar categoria eliminada
+GET http://localhost:8080/api/categorias/1

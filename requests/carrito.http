@@ -1,0 +1,77 @@
+
+### Consultar carrito
+GET http://localhost:8080/api/carrito
+
+
+### Consultar total
+GET http://localhost:8080/api/carrito/total
+
+
+### Agregar un producto al carrito
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 1
+    },
+    "cantidad": 2
+}
+
+
+### Agregar nuevamente el mismo producto
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 1
+    },
+    "cantidad": 1
+}
+
+
+### Actualizar cantidad de un articulo
+PUT http://localhost:8080/api/carrito/1
+Content-Type: application/json
+
+5
+
+
+### Probar cantidad invalida
+PUT http://localhost:8080/api/carrito/1
+Content-Type: application/json
+
+0
+
+
+### Probar producto inexistente
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 999
+    },
+    "cantidad": 1
+}
+
+
+### Probar falta de stock
+POST http://localhost:8080/api/carrito
+Content-Type: application/json
+
+{
+    "producto": {
+        "id": 1
+    },
+    "cantidad": 999
+}
+
+
+### Eliminar un articulo del carrito
+DELETE http://localhost:8080/api/carrito/1
+
+
+### Vaciar carrito
+DELETE http://localhost:8080/api/carrito

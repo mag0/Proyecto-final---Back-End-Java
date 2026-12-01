@@ -1,0 +1,34 @@
+
+### Listar usuarios
+GET http://localhost:8080/api/usuarios
+
+
+### Crear usuario
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+    "nombre": "Martin",
+    "email": "martin@gmail.com"
+}
+
+
+### Consultar usuario por ID
+GET http://localhost:8080/api/usuarios/1
+
+
+### Actualizar usuario
+PUT http://localhost:8080/api/usuarios/1
+Content-Type: application/json
+
+{
+    "nombre": "Martin Guerreiro",
+    "email": "martin@gmail.com"
+}
+
+
+### Eliminar usuario
+DELETE http://localhost:8080/api/usuarios/1
+
+### Historial de pedidos del usuario 1
+GET http://localhost:8080/api/usuarios/1/pedidos
